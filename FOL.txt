@@ -1,0 +1,50 @@
+Predicate Definitions:
+   Father(x, y): x is the father of y
+   Brother(x, y): x is a brother of y
+   Uncle(x, y): x is the paternal uncle of y  
+   ClubM(x): x is a club member
+   Drone(x): x works on Drone
+   Chatbot(x): x works on Chatbot
+   KPython(x): x knows python
+   KCPP(x): x knows c++
+   Sponsor(x): x is a sponsor of the club
+   Prerequisite(x,y): x is a prerequisite of y
+   St(x): x is a student
+   Passed(x,y): x has passed course y
+   CanReg(x,y): student x can register for course y
+   EligibleForAdvising(x): x is eligible for academic advising
+
+Constants:
+   M: Mahmoud 
+   H: Hassan
+   K: Karim
+   A: Ali
+   S: Sara 
+   CS: CS101
+   AI2: AI201
+   MA: MATH201
+   AI3: AI311
+
+
+FOL representation:
+Family:
+   1- Father(M, H) ^ Father(M, K)     (Fact)
+   2- Father(H, A) ^ Father(K, S)     (Fact)
+   3- Brother(H, K)                   (Fact)
+   4- ∀x∀y(Brother(x, y) ⟹ Brother(y, x))   (Rule)
+   5- ∀x∀y∀z((Brother(x,y) ^ Father(y, z)) ⟹ Uncle(x, z))   (Rule)
+
+Robotics Club:
+   6- ClubM(A) ^ ClubM(S)             (Fact)
+   7- Drone(A) ^ Chatbot(S)           (Fact)
+   8- ∀x(Chatbot(x) ⟹ KPython(x))    (Rule)
+   9- ∀x(Drone(x) ⟹ KCPP(x))         (Rule)
+   10- ∀x∀y((ClubM(x) ^ (Uncle(y, x)) ⟹ Sponsor(y))    (Rule)
+
+Registration:
+   11- Prerequisite(CS, AI2) ^ Prerequisite(AI2, AI3) ^ Prerequisite(MA, AI3)    (Fact)
+   12- St(A) ^ St(S)                  (Fact)
+   13- Passed(A, AI2) ^ Passed(A, MA) ^ Passed(S, AI2)    (Fact)
+   14- ∀x∀y∀z((St(x) ^ Passed(x, y) ^ Prerequisite(z,y)) ⟹ Passed(x,z))   (Rule)
+   15- ∀x((St(x) ^ Passed(x, AI2) ^ Passed(x, MA)) ⟹ CanReg(x, AI3))      (Rule)
+   16- ∀x((St(x) ^ CanReg(x, AI3)) ⟹ EligibleForAdvising(x))              (Rule)
