@@ -1,0 +1,71 @@
+Proposition Definitions:
+   KO: Omar is a Knight        (¬KO: Omar is a Knave)
+   KS: Salma is a Knight       (¬KS: Salma is a Knave)
+   KY: Youssef is a Knight     (¬KY: Youssef is a Knave)
+   KL: Laila is a Knight       (¬KL: Laila is a Knave)
+   KN: Nour is a Knight        (¬KN: Nour is a Knave)
+   EO: Omar ate the cake
+   ES: Salma ate the cake
+   EY: Youssef ate the cake
+   EL: Laila ate the cake
+   EN: Nour ate the cake
+
+
+Propositional representation:
+   1- Knave = ¬Knight, so each inhabitant is a Knight or a Knave, never both    (Rule)
+   2- (EO v ES v EY v EL v EN) ^ ¬(EO ^ ES) ^ ¬(EO ^ EY) ^ ¬(EO ^ EL) ^ ¬(EO ^ EN)
+      ^ ¬(ES ^ EY) ^ ¬(ES ^ EL) ^ ¬(ES ^ EN) ^ ¬(EY ^ EL) ^ ¬(EY ^ EN) ^ ¬(EL ^ EN)    (Rule)
+   3- (EO ⟹ ¬KO) ^ (ES ⟹ ¬KS) ^ (EY ⟹ ¬KY) ^ (EL ⟹ ¬KL) ^ (EN ⟹ ¬KN)    (Rule)
+   4- KO ⟺ (EO v ES)        (Fact)
+   5- KS ⟺ ¬EN              (Fact)
+   6- KY ⟺ KO               (Fact)
+   7- KL ⟺ (EL v KS)        (Fact)
+   8- KN ⟺ ¬(KY ^ KL)       (Fact)
+   9- Speaker is a Knight ⟺ statement is true (used to write 4 - 8)    (Rule)
+
+
+CNF (one clause per line):
+Rule 1: no clause needed (Knave is written as ¬K)
+
+Rule 2:    [DM]  ¬(EO ^ ES) ≡ ¬EO v ¬ES
+   EO v ES v EY v EL v EN
+   ¬EO v ¬ES
+   ¬EO v ¬EY
+   ¬EO v ¬EL
+   ¬EO v ¬EN
+   ¬ES v ¬EY
+   ¬ES v ¬EL
+   ¬ES v ¬EN
+   ¬EY v ¬EL
+   ¬EY v ¬EN
+   ¬EL v ¬EN
+
+Rule 3:    [Impl]  EO ⟹ ¬KO ≡ ¬EO v ¬KO
+   ¬EO v ¬KO
+   ¬ES v ¬KS
+   ¬EY v ¬KY
+   ¬EL v ¬KL
+   ¬EN v ¬KN
+
+Fact 4:    [Equiv, Impl, DM, Dist]
+   ¬KO v EO v ES
+   ¬EO v KO
+   ¬ES v KO
+
+Fact 5:    [Equiv, Impl, DN]
+   ¬KS v ¬EN
+   EN v KS
+
+Fact 6:    [Equiv, Impl]
+   ¬KY v KO
+   ¬KO v KY
+
+Fact 7:    [Equiv, Impl, DM, Dist]
+   ¬KL v EL v KS
+   ¬EL v KL
+   ¬KS v KL
+
+Fact 8:    [Equiv, Impl, DM, DN, Dist]
+   ¬KN v ¬KY v ¬KL
+   KY v KN
+   KL v KN
